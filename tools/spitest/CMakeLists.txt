@@ -12,6 +12,9 @@
 # (via mkdmrpkg) under build/packages/spitest.zip, right alongside dmspi.zip
 set(DMOD_DMR_PATH ${CMAKE_CURRENT_SOURCE_DIR}/spitest.dmr)
 
+# Its own stack: the default one overflows on the ESP32-P4 (RISC-V) when a mismatch is logged (DMOD_LOG_ERROR's formatting)
+set(DMOD_STACK_SIZE 4096)
+
 dmod_add_executable(spitest ${DMOD_MODULE_VERSION}
     main.c
 )

@@ -54,12 +54,15 @@ endif()
 # DMDRVI_IOCTL_CUSTOM_BASE.
 # One dmod_link_modules() call: each call rewrites the target's version
 # requirements file.
+# The ESP32-P4 has no dmclk port: its controllers take their clock from HP_SYS_CLKRST themselves.
 set(DMSPI_PORT_MODULES
     dm_sw_ring
-    dmclk_port
     dmosi
     dmdrvi@>=2.0
 )
+if(NOT DMOD_CPU_FAMILY STREQUAL "esp32p4")
+    list(APPEND DMSPI_PORT_MODULES dmclk_port)
+endif()
 if(DMOD_CPU_FAMILY STREQUAL "stm32f7")
     list(APPEND DMSPI_PORT_MODULES dmdma@>=0.4)
 elseif(DMOD_CPU_FAMILY STREQUAL "esp32s3")
