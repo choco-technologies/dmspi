@@ -1,0 +1,3 @@
+# DMOD_TOOLS_NAME must match a directory under dmod/configs/arch/...
+#   esp32p4  -> arch/riscv32/imafc-ilp32f
+set(DMOD_TOOLS_NAME "arch/riscv32/imafc-ilp32f" CACHE STRING "Name of the tools configuration")
